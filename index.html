@@ -20,140 +20,90 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simple Login System</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+    body{
+        margin:0;
+        padding:0;
+        font-family: "Poppins", sans-serif;
+        background:#bde0fe;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Poppins', sans-serif;
-}
+    .login-box{
+        background:white;
+        width:340px;
+        padding:30px;
+        border-radius:25px;
+        box-shadow:0 8px 20px rgba(0,0,0,0.15);
+        text-align:center;
+        border:4px solid #90caf9;
+        position:relative;
+    }
 
-body {
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #2196f3;
-    overflow: hidden;
-    position: relative;
-}
+    h2{
+        margin-top:5px;
+        margin-bottom:12px;
+        font-size:26px;
+        color:#1e3a8a;
+        font-weight:bold;
+    }
 
-/* Animated Background Blobs */
-.blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(120px);
-    opacity: 0.6;
-    animation: blobMove 20s infinite alternate;
-}
-.blob1 { width: 400px; height: 400px; background: #ff5252; top: -100px; left: -100px; animation-delay: 0s; }
-.blob2 { width: 500px; height: 500px; background: #ffb74d; bottom: -150px; right: -150px; animation-delay: 5s; }
-.blob3 { width: 300px; height: 300px; background: #7e57c2; top: 50%; left: 50%; animation-delay: 10s; }
+    input{
+        width:100%;
+        padding:12px;
+        margin:10px 0;
+        border:2px solid #90caf9;
+        border-radius:10px;
+        font-size:16px;
+        background:#e3f2fd;
+        transition:.3s;
+    }
+    input:focus{
+        outline:none;
+        border-color:#42a5f5;
+        background:#ffffff;
+    }
 
-@keyframes blobMove {
-    0% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(30px, -50px) scale(1.1); }
-    100% { transform: translate(-20px, 30px) scale(0.9); }
-}
+    button{
+        width:100%;
+        padding:12px;
+        margin-top:10px;
+        background:#1e88e5;
+        color:white;
+        font-weight:bold;
+        border:none;
+        border-radius:10px;
+        font-size:17px;
+        cursor:pointer;
+        transition:0.3s;
+    }
 
-/* Login Card */
-.login-card {
-    position: relative;
-    z-index: 1;
-    width: 360px;
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(20px);
-    border-radius: 25px;
-    padding: 40px 30px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-    text-align: center;
-    animation: fadeIn 1s ease-in-out;
-}
+    button:hover{
+        background:#1565c0;
+        transform:scale(1.03);
+    }
 
-.login-card h2 {
-    color: #fff;
-    margin-bottom: 30px;
-    font-weight: 600;
-    font-size: 28px;
-}
+    .error{
+        color:#d32f2f;
+        font-size:15px;
+        font-weight:bold;
+        margin-bottom:10px;
+    }
 
-.input-container {
-    position: relative;
-    margin-bottom: 20px;
-}
+    .success{
+        color:#2e7d32;
+        font-size:15px;
+        font-weight:bold;
+        margin-bottom:10px;
+    }
 
-.input-container input {
-    width: 100%;
-    padding: 14px 12px 14px 40px;
-    border-radius: 12px;
-    border: none;
-    outline: none;
-    font-size: 16px;
-    background: rgba(255,255,255,0.25);
-    color: #fff;
-    transition: all 0.3s ease;
-}
-
-.input-container input::placeholder {
-    color: #f0f0f0;
-}
-
-.input-container input:focus {
-    background: rgba(255,255,255,0.4);
-    box-shadow: 0 0 15px rgba(255,255,255,0.3);
-}
-
-/* Icons inside inputs */
-.input-container i {
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #fff;
-    font-size: 18px;
-    opacity: 0.8;
-}
-
-/* Login Button */
-.login-card button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 12px;
-    background: #ffffff;
-    color: #2196f3;
-    font-size: 17px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.login-card button:hover {
-    background: #e3f2fd;
-    transform: scale(1.05);
-}
-
-/* Messages */
-.error { color: #ff6b6b; font-size: 14px; margin-bottom: 10px; }
-.success { color: #4caf50; font-size: 14px; margin-bottom: 10px; }
-#formError { color: #ffd54f; font-size: 14px; margin-bottom: 10px; }
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@media screen and (max-width: 400px) {
-    .login-card { width: 90%; padding: 30px 20px; }
-}
 </style>
 
 <script>
@@ -167,30 +117,25 @@ function validateForm() {
         errorDiv.innerHTML = "Please fill in all fields!";
         return false;
     }
+
     if (username.length < 3) {
         errorDiv.innerHTML = "Username must be at least 3 characters!";
         return false;
     }
+
     if (password.length < 4) {
         errorDiv.innerHTML = "Password must be at least 4 characters!";
         return false;
     }
+
     return true;
 }
 </script>
-
-<!-- FontAwesome CDN for icons -->
-<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-
 </head>
+
 <body>
 
-<!-- Background blobs -->
-<div class="blob blob1"></div>
-<div class="blob blob2"></div>
-<div class="blob blob3"></div>
-
-<div class="login-card">
+<div class="login-box">
     <h2>Login</h2>
 
     <?php if($error != ""): ?>
@@ -201,17 +146,11 @@ function validateForm() {
         <div class="success"><?= $success ?></div>
     <?php endif; ?>
 
-    <div id="formError"></div>
+    <div id="formError" class="error"></div>
 
-    <form name="loginForm" method="POST" action="" onsubmit="return validateForm()">
-        <div class="input-container">
-            <i class="fas fa-user"></i>
-            <input type="text" name="username" placeholder="Username">
-        </div>
-        <div class="input-container">
-            <i class="fas fa-lock"></i>
-            <input type="password" name="password" placeholder="Password">
-        </div>
+    <form name="loginForm" method="POST" onsubmit="return validateForm()">
+        <input type="text" name="username" placeholder="👤 Username">
+        <input type="password" name="password" placeholder="🔒 Password">
         <button type="submit">Login</button>
     </form>
 </div>
